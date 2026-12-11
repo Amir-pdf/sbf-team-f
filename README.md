@@ -6,7 +6,7 @@ M426 Software mit agilen Methoden entwickeln, BZZ.
 |---|---|
 | Miro-Board | https://miro.com/app/board/uXjVEG9Q5Bw=/ |
 | Demo-URL (ab Sprint 2) | [Link eintragen] |
-| Team | [Name (Initialen), …] |
+| Team | [Amir Iljazi, Almin Ahmatovik, Noah Gojani, Marko Simeonovic] |
 
 ## Starten
 
