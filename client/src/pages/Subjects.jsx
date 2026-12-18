@@ -9,6 +9,7 @@ export default function Subjects() {
 
   async function load() {
     const res = await fetch('/api/subjects');
+    if (res.status === 401) return window.location.replace('/login');
     setSubjects(await res.json());
   }
 
@@ -24,6 +25,7 @@ export default function Subjects() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name }),
     });
+    if (res.status === 401) return window.location.replace('/login');
     if (!res.ok) {
       setError((await res.json()).error);
       return;
