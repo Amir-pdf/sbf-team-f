@@ -12,6 +12,14 @@ const SCHEMA = `
     id   INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE
   );
+
+  CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    salt BLOB,
+    password_hash BLOB
+  );
 `;
 
 // Beispieldaten, damit die App beim ersten Start nicht leer ist.
@@ -51,7 +59,15 @@ export function openDb(file = process.env.DB_FILE ?? 'data/app.db') {
 // Auf Render startet die DB nach jedem Deploy leer und bekommt so wieder die Beispieldaten.
 function seed(db) {
   const { count } = db.prepare('SELECT COUNT(*) AS count FROM subjects').get();
-  if (count > 0) return;
-  const insert = db.prepare('INSERT INTO subjects (name) VALUES (?)');
-  for (const name of SEED_SUBJECTS) insert.run(name);
+  if (count === 0) {
+    const insert = db.prepare('INSERT INTO subjects (name) VALUES (?)');
+    for (const name of SEED_SUBJECTS) insert.run(name);
+  }
+
+  // Beispielprofile ohne Passwort können sich nicht anmelden.
+  if (db.prepare('SELECT COUNT(*) AS count FROM users').get().count === 0) {
+    const insert = db.prepare('INSERT INTO users (name, email) VALUES (?, ?)');
+    insert.run('Mia', 'mia@example.invalid');
+    insert.run('Luca', 'luca@example.invalid');
+  }
 }
