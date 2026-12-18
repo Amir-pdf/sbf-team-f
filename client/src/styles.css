@@ -57,14 +57,17 @@ button {
 }
 
 .session-form-field input,
+.session-form-field select,
 .session-form-field textarea {
     padding: 0.55rem 0.7rem;
     border: 1px solid #9ca3af;
     border-radius: 6px;
+    background-color: #ffffff;
     font: inherit;
 }
 
 .session-form-field input[aria-invalid='true'],
+.session-form-field select[aria-invalid='true'],
 .session-form-field textarea[aria-invalid='true'] {
     border-color: #b91c1c;
 }
@@ -75,10 +78,21 @@ button {
     color: #b91c1c;
 }
 
-.session-form-success {
+.session-form-feedback {
     margin: 0;
     font-size: 0.9rem;
+}
+
+.session-form-feedback--success {
     color: #166534;
+}
+
+.session-form-feedback--info {
+    color: #1e40af;
+}
+
+.session-form-feedback--error {
+    color: #b91c1c;
 }
 
 .session-form-submit {
