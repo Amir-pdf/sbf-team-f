@@ -8,6 +8,9 @@ const INITIAL_FORM_STATE = {
     notes: '',
 };
 
+// Vorübergehende Platzhalter, bis die bestehenden Fächer aus Subjects übergeben werden.
+const DEFAULT_SUBJECTS = ['Mathematik', 'Informatik', 'Deutsch', 'Englisch'];
+
 function validateForm(values) {
     const nextErrors = {};
 
@@ -16,7 +19,7 @@ function validateForm(values) {
     }
 
     if (!values.subject.trim()) {
-        nextErrors.subject = 'Bitte gib ein Fach ein.';
+        nextErrors.subject = 'Bitte wähle ein Fach aus.';
     }
 
     if (!values.date) {
@@ -37,29 +40,32 @@ function validateForm(values) {
     return nextErrors;
 }
 
-export default function SessionForm({ onSubmitSession }) {
+export default function SessionForm({
+                                        subjects = DEFAULT_SUBJECTS,
+                                        onSubmitSession,
+                                    }) {
     const [formData, setFormData] = useState(INITIAL_FORM_STATE);
     const [errors, setErrors] = useState({});
-    const [successMessage, setSuccessMessage] = useState('');
+    const [feedback, setFeedback] = useState(null);
 
     function handleChange(event) {
         const { name, value } = event.target;
 
         setFormData((prev) => ({ ...prev, [name]: value }));
-        setSuccessMessage('');
+        setFeedback(null);
 
         if (errors[name]) {
             setErrors((prev) => ({ ...prev, [name]: '' }));
         }
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
 
         const validationErrors = validateForm(formData);
         if (Object.keys(validationErrors).length > 0) {
             setErrors(validationErrors);
-            setSuccessMessage('');
+            setFeedback(null);
             return;
         }
 
@@ -71,16 +77,29 @@ export default function SessionForm({ onSubmitSession }) {
             notes: formData.notes.trim(),
         };
 
-        // TODO (Task 2 – „Sessions speichern“): Hier später die Speicherlogik/API einbinden.
-        if (typeof onSubmitSession === 'function') {
-            onSubmitSession(sessionData);
+        setErrors({});
+
+        if (typeof onSubmitSession !== 'function') {
+            setFeedback({
+                type: 'info',
+                text: 'Deine Eingaben sind gültig. Lern-Sessions können aktuell noch nicht gespeichert werden.',
+            });
+            return;
         }
 
-        setErrors({});
-        setFormData(INITIAL_FORM_STATE);
-        setSuccessMessage(
-            'Formular erfolgreich ausgefüllt. Das Speichern folgt im nächsten Task („Sessions speichern“).'
-        );
+        try {
+            await onSubmitSession(sessionData);
+            setFormData(INITIAL_FORM_STATE);
+            setFeedback({
+                type: 'success',
+                text: 'Lern-Session wurde gespeichert.',
+            });
+        } catch {
+            setFeedback({
+                type: 'error',
+                text: 'Die Lern-Session konnte nicht gespeichert werden. Deine Eingaben bleiben erhalten.',
+            });
+        }
     }
 
     return (
@@ -110,17 +129,22 @@ export default function SessionForm({ onSubmitSession }) {
 
                 <div className="session-form-field">
                     <label htmlFor="session-subject">Fach *</label>
-                    <input
+                    <select
                         id="session-subject"
                         name="subject"
-                        type="text"
                         value={formData.subject}
                         onChange={handleChange}
-                        placeholder="z. B. Mathematik"
                         aria-invalid={Boolean(errors.subject)}
                         aria-describedby={errors.subject ? 'session-subject-error' : undefined}
                         required
-                    />
+                    >
+                        <option value="">Bitte Fach wählen</option>
+                        {subjects.map((subject) => (
+                            <option key={subject} value={subject}>
+                                {subject}
+                            </option>
+                        ))}
+                    </select>
                     {errors.subject && (
                         <p id="session-subject-error" className="session-form-error" role="alert">
                             {errors.subject}
@@ -187,9 +211,12 @@ export default function SessionForm({ onSubmitSession }) {
                     Lern-Session erstellen
                 </button>
 
-                {successMessage && (
-                    <p className="session-form-success" role="status">
-                        {successMessage}
+                {feedback && (
+                    <p
+                        className={`session-form-feedback session-form-feedback--${feedback.type}`}
+                        role={feedback.type === 'error' ? 'alert' : 'status'}
+                    >
+                        {feedback.text}
                     </p>
                 )}
             </form>
