@@ -1,118 +1,185 @@
+/* Grundlayout */
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  color: #1d1d1f;
-  background: #f6f7f9;
+  font-family: Arial, sans-serif;
+  color: #222;
+  background: #fff;
 }
 
 .container {
   max-width: 720px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 16px;
 }
 
 .muted {
-  color: #6b7280;
+  color: #666;
 }
 
 .error {
-  color: #b42318;
+  color: #c00;
 }
 
 input,
+select,
+textarea,
 button {
   font: inherit;
-  padding: 4px 8px;
+  padding: 6px 8px;
+  border: 1px solid #999;
+  border-radius: 3px;
+  background: #fff;
 }
+
+button {
+  cursor: pointer;
+  background: #eee;
+}
+
+button:hover {
+  background: #ddd;
+}
+
+label {
+  font-weight: bold;
+}
+
+/* Kopfzeile mit Titel und Abmelden */
+.account-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ccc;
+  padding: 8px 0;
+  margin-bottom: 16px;
+}
+
+/* Formular für Lerneinheiten */
 .session-form-section {
-    max-width: 560px;
-    margin: 2rem auto;
-    padding: 1.5rem;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    background-color: #ffffff;
+  max-width: 560px;
+  margin: 24px 0;
 }
 
 .session-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .session-form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+  display: flex;
+  gap: 12px;
+}
+
+.session-form-row > * {
+  flex: 1;
 }
 
 .session-form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.session-form-field label {
-    font-weight: 600;
+/* Feld mit ungültiger Eingabe rot umranden */
+.session-form-field [aria-invalid='true'] {
+  border-color: #c00;
 }
 
-.session-form-field input,
-.session-form-field select,
-.session-form-field textarea {
-    padding: 0.55rem 0.7rem;
-    border: 1px solid #9ca3af;
-    border-radius: 6px;
-    background-color: #ffffff;
-    font: inherit;
-}
-
-.session-form-field input[aria-invalid='true'],
-.session-form-field select[aria-invalid='true'],
-.session-form-field textarea[aria-invalid='true'] {
-    border-color: #b91c1c;
-}
-
-.session-form-error {
-    margin: 0;
-    font-size: 0.875rem;
-    color: #b91c1c;
-}
-
+.session-form-error,
 .session-form-feedback {
-    margin: 0;
-    font-size: 0.9rem;
+  margin: 0;
+}
+
+.session-form-error,
+.session-form-feedback--error {
+  color: #c00;
 }
 
 .session-form-feedback--success {
-    color: #166534;
-}
-
-.session-form-feedback--info {
-    color: #1e40af;
-}
-
-.session-form-feedback--error {
-    color: #b91c1c;
+  color: #070;
 }
 
 .session-form-submit {
-    align-self: flex-start;
-    padding: 0.65rem 1.2rem;
-    border: none;
-    border-radius: 6px;
-    background-color: #2563eb;
-    color: #ffffff;
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
+  align-self: flex-start;
 }
 
-.session-form-submit:hover {
-    background-color: #1d4ed8;
+/* Liste aller Lern-Sessions */
+.session-list-section {
+  margin: 24px 0;
 }
 
+.session-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.session-card {
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  padding: 12px;
+}
+
+.session-card-title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.session-card-meta {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.session-card-notes {
+  margin: 8px 0 0;
+}
+
+/* Login und Registrierung */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 360px;
+}
+
+.auth-card form,
+.auth-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-card label {
+  gap: 4px;
+}
+
+.auth-card .error {
+  margin: 0;
+}
+
+.auth-card [role='status'] {
+  color: #070;
+}
+
+.account-action {
+  align-self: flex-start;
+}
+
+.auth-switch {
+  margin-top: 16px;
+}
+
+/* Auf kleinen Bildschirmen Felder untereinander */
 @media (max-width: 520px) {
-    .session-form-row {
-        grid-template-columns: 1fr;
-    }
+  .session-form-row {
+    flex-direction: column;
+  }
 }
