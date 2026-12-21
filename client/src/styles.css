@@ -104,6 +104,40 @@ label {
   align-self: flex-start;
 }
 
+/* Liste aller Lern-Sessions */
+.session-list-section {
+  margin: 24px 0;
+}
+
+.session-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.session-card {
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  padding: 12px;
+}
+
+.session-card-title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.session-card-meta {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.session-card-notes {
+  margin: 8px 0 0;
+}
+
 /* Login und Registrierung */
 .auth-page {
   display: flex;

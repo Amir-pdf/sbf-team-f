@@ -3,6 +3,7 @@ import express from 'express';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { subjectsRouter } from './routes/subjects.js';
+import { sessionsRouter } from './routes/sessions.js';
 import { createAuth } from './routes/auth.js';
 
 export function createApp(db) {
@@ -15,6 +16,7 @@ export function createApp(db) {
   // Alle folgenden API-Routen setzen eine gültige Anmeldung voraus.
   app.use('/api', auth.requireLogin);
   app.use('/api/subjects', subjectsRouter(db));
+  app.use('/api/sessions', sessionsRouter(db));
 
   // Produktion (z. B. Render): Express liefert auch das gebaute React-Frontend aus.
   const dist = fileURLToPath(new URL('../../client/dist', import.meta.url));

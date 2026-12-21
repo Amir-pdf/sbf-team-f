@@ -94,10 +94,12 @@ export default function SessionForm({
                 type: 'success',
                 text: 'Lern-Session wurde gespeichert.',
             });
-        } catch {
+        } catch (error) {
             setFeedback({
                 type: 'error',
-                text: 'Die Lern-Session konnte nicht gespeichert werden. Deine Eingaben bleiben erhalten.',
+                text:
+                    error?.message ||
+                    'Die Lern-Session konnte nicht gespeichert werden. Deine Eingaben bleiben erhalten.',
             });
         }
     }

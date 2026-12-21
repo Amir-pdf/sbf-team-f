@@ -20,12 +20,38 @@ const SCHEMA = `
     salt BLOB,
     password_hash BLOB
   );
+
+  CREATE TABLE IF NOT EXISTS sessions (
+    id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    title    TEXT NOT NULL,
+    subject  TEXT NOT NULL,
+    date     TEXT NOT NULL,
+    duration INTEGER NOT NULL,
+    notes    TEXT NOT NULL DEFAULT ''
+  );
 `;
 
 // Beispieldaten, damit die App beim ersten Start nicht leer ist.
 // Daten, die das ganze Team braucht (z. B. für die Demo im Review), gehören hierher
 // und nicht in die Datei app.db. So kommen sie über Git auf alle Laptops und auf Render.
 const SEED_SUBJECTS = ['Mathematik', 'Englisch', 'Allgemeinbildung', 'Programmieren'];
+
+const SEED_SESSIONS = [
+  {
+    title: 'Quadratische Gleichungen üben',
+    subject: 'Mathematik',
+    date: '2026-05-12',
+    duration: 45,
+    notes: 'Aufgaben aus Kapitel 4 wiederholen',
+  },
+  {
+    title: 'REST-APIs mit Express',
+    subject: 'Programmieren',
+    date: '2026-05-14',
+    duration: 60,
+    notes: '',
+  },
+];
 
 // Öffnet die Datenbank und macht sie bereit. Wird beim Start des Servers aufgerufen
 // (src/index.js) und in den Tests (dort mit ':memory:').
@@ -69,5 +95,14 @@ function seed(db) {
     const insert = db.prepare('INSERT INTO users (name, email) VALUES (?, ?)');
     insert.run('Mia', 'mia@example.invalid');
     insert.run('Luca', 'luca@example.invalid');
+  }
+
+  if (db.prepare('SELECT COUNT(*) AS count FROM sessions').get().count === 0) {
+    const insertSession = db.prepare(
+      'INSERT INTO sessions (title, subject, date, duration, notes) VALUES (?, ?, ?, ?, ?)'
+    );
+    for (const s of SEED_SESSIONS) {
+      insertSession.run(s.title, s.subject, s.date, s.duration, s.notes);
+    }
   }
 }
